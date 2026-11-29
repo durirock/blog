@@ -285,7 +285,7 @@ canvas#c{position:fixed;inset:0;z-index:1}
   <div class="cfg-s">
     <div class="cfg-lbl">Ayuda</div>
     <button class="cfg-btn" onclick="closeCfg();openCeggInfo()">📄 ¿Qué es un .cegg?</button>
-    <button class="cfg-btn" onclick="window.open('https://durirock.github.io/blog','_blank')">📖 Blog</button>
+    <button class="cfg-btn" onclick="window.open('https://durirock.github.io/blog/posts/','_blank')">📖 Blog</button>
   </div>
 </div>
 
@@ -296,7 +296,7 @@ canvas#c{position:fixed;inset:0;z-index:1}
     <div class="ci-sub">Huevo Cósmico · Protocolo de Voluntad v1.2</div>
     <div class="ci-body">El archivo <strong style="color:#ffdd00">.cegg</strong> es generado por <strong style="color:#ffcc55">Killer Pendiente</strong> y contiene la psique operacional completa: arquetipos, victorias, sombras, XP, Mu, campañas. Al cargarlo el Sol de Voluntad cobra vida.</div>
     <a href="https://mega.nz" target="_blank" class="ci-link">⬇ Descargar Killer Pendiente</a>
-    <a href="https://durirock.github.io/blog" target="_blank" class="ci-link">📖 Blog + Instrucciones</a>
+    <a href="https://durirock.github.io/blog/posts/" target="_blank" class="ci-link">📖 Blog + Instrucciones</a>
     <div class="ci-body" style="margin-top:12px;font-size:.72rem;color:rgba(255,255,255,.32)">Ecosistema: killer_pendiente.py · eneagramator5.py · editor2pegarautosave.py · incubator.py · banco.py — Licencia Pulmón Verde v1.0</div>
   </div>
 </div>
@@ -323,7 +323,7 @@ canvas#c{position:fixed;inset:0;z-index:1}
       <div class="kp-desc">Motor de atención soberana. Tus tareas son misiones, tus arquetipos son caballeros, tu energía volitiva alimenta este universo.</div>
       <div class="kp-lbl">Descargar</div>
       <a href="https://mega.nz" target="_blank" class="kp-btn">⬇ Descargar desde MEGA</a>
-      <a href="https://durirock.github.io/blog" target="_blank" class="kp-btn">📖 Blog + Instrucciones</a>
+      <a href="https://durirock.github.io/blog/posts/" target="_blank" class="kp-btn">📖 Blog + Instrucciones</a>
       <div class="kp-lbl">Ecosistema Python</div>
       <div class="kp-py">killer_pendiente.py<span>Motor principal</span></div>
       <div class="kp-py">eneagramator5.py<span>Leyes sagradas</span></div>
@@ -585,13 +585,13 @@ function buildAspectInner(arqs){
    renderOrder < sol (10) → quedan DETRÁS del sol.
 ════════════════════════════════ */
 const PLANETS=[
-  {id:'musicosmos',name:'Musicosmos',url:'https://www.musicosmosonline.com',blogUrl:'https://durirock.github.io/blog',col:0xa87fff,orbitR:30,spd:.0055,sz:3.2,incl:.12},
-  {id:'kalpa',name:'Kalpa',url:'https://durirock.github.io/chamlanquimyxperiments/kalpa6.0.html',blogUrl:'https://durirock.github.io/blog',col:0xff6a5a,orbitR:42,spd:.004,sz:2.5,incl:-.18},
-  {id:'archhtml',name:'Mundo Interior',url:'https://durirock.github.io/paramispacientespacientes/',blogUrl:'https://durirock.github.io/blog',col:0x00e5cc,orbitR:55,spd:.003,sz:2.9,incl:.24},
-  {id:'pfunk',name:'PlanetaFunk',url:'https://durirock.github.io/musicosmosonline/planetafunk.html',blogUrl:'https://durirock.github.io/blog',col:0x66ff99,orbitR:68,spd:.0022,sz:3.5,incl:-.1},
-  {id:'kp',name:'Killer Pendiente',url:'https://durirock.github.io/blog',blogUrl:'https://durirock.github.io/blog',col:0xffcc55,orbitR:80,spd:.0016,sz:3.8,incl:.2,isKP:true},
-  {id:'bitacora',name:'Bitácora',url:'https://durirock.github.io/blog',blogUrl:'https://durirock.github.io/blog',col:0xffaa33,orbitR:92,spd:.0012,sz:2.7,incl:-.15},
-  {id:'botica',name:'La Botica',url:'#',blogUrl:'https://durirock.github.io/blog',col:0xff44cc,orbitR:104,spd:.0009,sz:2.4,incl:.3,isBotica:true},
+  {id:'musicosmos',name:'Musicosmos',url:'https://www.musicosmosonline.com',blogUrl:'https://durirock.github.io/blog/posts/',col:0xa87fff,orbitR:30,spd:.0055,sz:3.2,incl:.12},
+  {id:'kalpa',name:'Kalpa',url:'https://durirock.github.io/chamlanquimyxperiments/kalpa6.0.html',blogUrl:'https://durirock.github.io/blog/posts/',col:0xff6a5a,orbitR:42,spd:.004,sz:2.5,incl:-.18},
+  {id:'archhtml',name:'Mundo Interior',url:'https://durirock.github.io/paramispacientespacientes/',blogUrl:'https://durirock.github.io/blog/posts/',col:0x00e5cc,orbitR:55,spd:.003,sz:2.9,incl:.24},
+  {id:'pfunk',name:'PlanetaFunk',url:'https://durirock.github.io/musicosmosonline/planetafunk.html',blogUrl:'https://durirock.github.io/blog/posts/',col:0x66ff99,orbitR:68,spd:.0022,sz:3.5,incl:-.1},
+  {id:'kp',name:'Killer Pendiente',url:'https://durirock.github.io/blog',blogUrl:'https://durirock.github.io/blog/posts/',col:0xffcc55,orbitR:80,spd:.0016,sz:3.8,incl:.2,isKP:true},
+  {id:'bitacora',name:'Bitácora',url:'https://durirock.github.io/blog/posts/',blogUrl:'https://durirock.github.io/blog/posts/',col:0xffaa33,orbitR:92,spd:.0012,sz:2.7,incl:-.15},
+  {id:'botica',name:'La Botica',url:'#',blogUrl:'https://durirock.github.io/blog/posts/',col:0xff44cc,orbitR:104,spd:.0009,sz:2.4,incl:.3,isBotica:true},
 ];
 
 const planetMeshes=[];
