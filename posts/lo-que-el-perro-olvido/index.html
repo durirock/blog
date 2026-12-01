@@ -72,19 +72,17 @@ td{padding:11px 12px 11px 0;border-bottom:1px solid var(--line);vertical-align:t
 .howl svg{width:22px;height:22px}
 .echo{font-style:italic;color:var(--mute);min-height:1.7em;margin:.8em 0 0}
 .stitle{font-family:"Cormorant Garamond",Georgia,serif;font-size:28px;font-weight:600;margin:0 0 .3em}
-.sbtns{margin:1em 0}
-.sb{min-height:44px;padding:8px 18px;border:1px solid #3c4d46;border-radius:22px;background:transparent;color:#d0d4cd;font:15px "Newsreader",Georgia,serif;cursor:pointer}
-.sb:hover,.sb.on{border-color:var(--moon);color:var(--ink)}
-.sb.on{background:#1b272c}
-.sb:focus-visible{outline:2px solid var(--moon);outline-offset:2px}
-.spec{position:relative;height:200px;background:#060b0e;border:1px solid var(--line);border-radius:4px;overflow:hidden}
-.spec canvas{position:absolute;inset:0;width:100%;height:100%}
-.small-spec{height:110px;max-width:520px;margin-top:1em}
-.hz{position:absolute;left:8px;font-size:13px;color:#7d8782;pointer-events:none}
-.hz.h3{top:6px}.hz.h2{top:calc(50% - 10px)}.hz.h0{bottom:6px}
-.fl{display:block;margin:1.2em 0 .5em}
-input[type=file]{font:15px "Newsreader",Georgia,serif;color:var(--mute);max-width:100%}
-input[type=file]::file-selector-button{min-height:40px;margin-right:12px;padding:6px 14px;border:1px solid #3c4d46;border-radius:20px;background:transparent;color:var(--ink);font:15px "Newsreader",Georgia,serif;cursor:pointer}
+.play{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 18px 6px 12px;border:1px solid var(--moon);border-radius:22px;background:transparent;color:var(--ink);font:15px "Newsreader",Georgia,serif;cursor:pointer}
+.play svg{width:20px;height:20px}
+.play .ic-pause{display:none}
+.play.on{background:var(--moon);color:#0c1216}
+.play.on .ic-play{display:none}
+.play.on .ic-pause{display:inline}
+.play:focus-visible{outline:2px solid var(--moon);outline-offset:2px}
+.prog{height:3px;background:var(--line);border-radius:2px;margin-top:12px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--moon)}
+.prog.solo{max-width:420px}
+.err{font-size:13px;color:var(--mute);margin:.6em 0 0}
 .field{margin:1.6em 0 0}
 .recs{list-style:none;padding:0;margin:1em 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
 .recs li{border:1px solid var(--line);border-radius:6px;padding:16px 18px;background:#0f171b;display:flex;flex-direction:column}
@@ -315,34 +313,20 @@ input[type=file]::file-selector-button{min-height:40px;margin-right:12px;padding
       <h2 id="aullido-h">Lo que dice un aullido</h2>
       <p>El aullido es la principal señal de largo alcance del lobo, y no es un grito genérico. Cada lobo tiene una voz propia: combinando el tono y la intensidad de sus aullidos, un programa de análisis logró distinguir a cada individuo de un grupo de lobos en cautiverio con total precisión.</p>
       <p>Tampoco aúllan todos igual. Al analizar más de dos mil aullidos de trece especies y subespecies de cánidos, un equipo de Cambridge distinguió 21 tipos de aullido y encontró que cada población los usa en proporciones propias, como dialectos. El lobo gris de los bosques, por ejemplo, prefiere aullidos graves y planos.</p>
-      <p>Un aullido tiene una frecuencia fundamental, la línea más grave del sonido, que en lobos suele moverse más o menos entre 270 y 900 Hz, y una serie de armónicos que corren paralelos por encima. Puede durar medio segundo o más de quince.</p>
+      <p>Un aullido tiene una frecuencia fundamental, el tono más grave del sonido, que en lobos suele moverse más o menos entre 270 y 900 Hz, y una serie de armónicos que corren paralelos por encima. Puede durar medio segundo o más de quince.</p>
       <p>Cuando aúllan juntos hacen algo curioso: el coro parece de más lobos de los que hay. Harrington notó que una sola pareja suele sonar como un grupo grande con cachorros, y propuso que el coro evolucionó para exagerar el tamaño de la manada, sobre todo en las recién formadas. Se llama efecto Beau Geste, por la novela en que un puñado de defensores hace creer que el fuerte está lleno.</p>
       <p>Y lo más revelador. En el Wolf Science Center de Austria, cuando un lobo salía a caminar con sus cuidadores, los que quedaban aullaban. El equipo de Friederike Range midió sus hormonas: el estrés subía siempre, pero el aullido no seguía al estrés. Seguía al vínculo. Aullaban más cuando se iba un compañero cercano. El aullido no es un reflejo de angustia: es una forma de mantener el contacto con quien importa.</p>
 
-      <div class="panel studio">
-        <p class="stitle">Escucha la huella</p>
-        <p class="small">Estos sonidos no son grabaciones: son emulaciones sintetizadas con los parámetros acústicos publicados. Lo que ves es su espectrograma real, calculado en vivo mientras suenan. La línea inferior es la fundamental; las de arriba, sus armónicos.</p>
-        <div class="opts sbtns">
-          <button type="button" class="sb" data-h="plano">Grave y plano</button>
-          <button type="button" class="sb" data-h="modulado">Modulado</button>
-          <button type="button" class="sb" data-h="coro">Coro de dos</button>
-        </div>
-        <div class="spec"><canvas id="spec1"></canvas><span class="hz h3">3000 Hz</span><span class="hz h2">1500</span><span class="hz h0">0</span></div>
-        <p class="echo" id="scap">Elige un aullido para ver su huella.</p>
-        <label class="small fl" for="archivo">¿Tienes una grabación real? Cárgala y mira su espectrograma.</label>
-        <input type="file" id="archivo" accept="audio/*">
-      </div>
-
       <div class="field">
         <p class="stitle">Grabaciones de campo</p>
-        <p class="small">Aullidos reales grabados en el Parque Nacional Yellowstone. Se abren en una pestaña nueva. Si descargas uno, puedes cargarlo arriba y ver su espectrograma junto a las síntesis.</p>
+        <p class="small">Aullidos reales, grabados en el Parque Nacional Yellowstone. Se escuchan aquí mismo; con audífonos se oye mucho más.</p>
         <ul class="recs">
-          <li><p class="rt">Un lobo, y un auto que pasa</p><p class="rm">Lamar Valley, enero de 2016 · 24 s</p><p>Un solo lobo aúlla hasta que el ruido de un auto lo tapa por completo. El lobo y el campamento, todavía hoy.</p><p class="rl"><a href="https://www.nps.gov/nps-audiovideo/legacy/mp3/imr/avElement/yell-YELLWolfvCar20160111T22ms2.mp3" target="_blank" rel="noopener">Escuchar</a><a href="https://www.nps.gov/yell/learn/photosmultimedia/sounds-wolves.htm" target="_blank" rel="noopener">Ficha</a><span>Yellowstone, dominio público</span></p></li>
-          <li><p class="rt">Coro junto a una presa</p><p class="rm">Soda Butte, enero de 2016</p><p>Una manada aúlla al atardecer cerca de un alce recién cazado. Es exactamente la situación en que, según Harrington y Mech, las manadas más responden: tienen algo que custodiar. Hacia el minuto 1 pasa volando una urraca.</p><p class="rl"><a href="https://www.nps.gov/nps-audiovideo/legacy/mp3/imr/avElement/yell-YELLWolves20160111T20ms2.mp3" target="_blank" rel="noopener">Escuchar</a><a href="https://www.nps.gov/yell/learn/photosmultimedia/sounds-wolves.htm" target="_blank" rel="noopener">Ficha</a><span>Yellowstone, dominio público</span></p></li>
-          <li><p class="rt">Lobos frente a las casas</p><p class="rm">Mammoth, 25 de diciembre de 2013</p><p>Los vecinos de Officer’s Row despertaron con lobos aullando junto a su puerta. El borde entre el bosque y lo humano, grabado.</p><p class="rl"><a href="https://www.nps.gov/nps-audiovideo/legacy/mp3/imr/avElement/yell-YELLWolvesDec252013.mp3" target="_blank" rel="noopener">Escuchar</a><a href="https://www.nps.gov/yell/learn/photosmultimedia/sounds-wolves.htm" target="_blank" rel="noopener">Ficha</a><span>Yellowstone, dominio público</span></p></li>
-          <li><p class="rt">La manada 8-Mile, a lo lejos</p><p class="rm">Mammoth Hot Springs, febrero de 2015 · 1 min 6 s</p><p>Una manada aúlla en la distancia, de madrugada y con frío. Así suena un aullido de espaciamiento para quien está afuera: un “aquí estamos” que llega de lejos.</p><p class="rl"><a href="https://acousticatlas.org/acoustic-atlas/objects/aa0002494.mp3" target="_blank" rel="noopener">Escuchar</a><a href="https://acousticatlas.org/acoustic-atlas/item.php?id=2494" target="_blank" rel="noopener">Ficha</a><span>Acoustic Atlas, CC BY-NC 4.0</span></p></li>
-          <li><p class="rt">La manada 8-Mile, en coro</p><p class="rm">Upper Terrace Drive, febrero de 2015 · 2 min 36 s</p><p>Un aullido grupal completo. Intenta contar las voces: es más difícil de lo que parece, y esa dificultad es el efecto Beau Geste.</p><p class="rl"><a href="https://acousticatlas.org/acoustic-atlas/objects/aa0002241.mp3" target="_blank" rel="noopener">Escuchar</a><a href="https://acousticatlas.org/item/2241" target="_blank" rel="noopener">Ficha</a><span>Acoustic Atlas, CC BY-NC 4.0</span></p></li>
-          <li><p class="rt">Lobos de invierno</p><p class="rm">Yellowstone, febrero de 2014 · 2 min 12 s</p><p>Aullidos en plena temporada de apareamiento, cuando más aúllan. Incluye la narración, en inglés, del técnico biólogo Rick McIntyre.</p><p class="rl"><a href="https://acousticatlas.org/acoustic-atlas/objects/aa0002238.mp3" target="_blank" rel="noopener">Escuchar</a><a href="https://acousticatlas.org/item.php?id=2238" target="_blank" rel="noopener">Ficha</a><span>Acoustic Atlas, CC BY-NC 4.0</span></p></li>
+          <li><p class="rt">Un lobo, y un auto que pasa</p><p class="rm">Lamar Valley, enero de 2016 · 24 s</p><p>Un solo lobo aúlla hasta que el ruido de un auto lo tapa por completo. El lobo y el campamento, todavía hoy.</p><p class="rl"><button type="button" class="play" data-src="https://www.nps.gov/nps-audiovideo/legacy/mp3/imr/avElement/yell-YELLWolfvCar20160111T22ms2.mp3"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ic-play" d="M8 5.5 L19 12 L8 18.5 Z" fill="currentColor"/><g class="ic-pause" fill="currentColor"><rect x="7" y="5.5" width="3.6" height="13" rx="1"/><rect x="13.4" y="5.5" width="3.6" height="13" rx="1"/></g></svg><span>Escuchar</span></button><a href="https://www.nps.gov/yell/learn/photosmultimedia/sounds-wolves.htm" target="_blank" rel="noopener">Ficha</a><span>Yellowstone, dominio público</span></p><div class="prog"><i></i></div><p class="err" hidden></p></li>
+          <li><p class="rt">Coro junto a una presa</p><p class="rm">Soda Butte, enero de 2016</p><p>Una manada aúlla al atardecer cerca de un alce recién cazado. Es exactamente la situación en que, según Harrington y Mech, las manadas más responden: tienen algo que custodiar. Hacia el minuto 1 pasa volando una urraca.</p><p class="rl"><button type="button" class="play" data-src="https://www.nps.gov/nps-audiovideo/legacy/mp3/imr/avElement/yell-YELLWolves20160111T20ms2.mp3"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ic-play" d="M8 5.5 L19 12 L8 18.5 Z" fill="currentColor"/><g class="ic-pause" fill="currentColor"><rect x="7" y="5.5" width="3.6" height="13" rx="1"/><rect x="13.4" y="5.5" width="3.6" height="13" rx="1"/></g></svg><span>Escuchar</span></button><a href="https://www.nps.gov/yell/learn/photosmultimedia/sounds-wolves.htm" target="_blank" rel="noopener">Ficha</a><span>Yellowstone, dominio público</span></p><div class="prog"><i></i></div><p class="err" hidden></p></li>
+          <li><p class="rt">Lobos frente a las casas</p><p class="rm">Mammoth, 25 de diciembre de 2013</p><p>Los vecinos de Officer’s Row despertaron con lobos aullando junto a su puerta. El borde entre el bosque y lo humano, grabado.</p><p class="rl"><button type="button" class="play" data-src="https://www.nps.gov/nps-audiovideo/legacy/mp3/imr/avElement/yell-YELLWolvesDec252013.mp3"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ic-play" d="M8 5.5 L19 12 L8 18.5 Z" fill="currentColor"/><g class="ic-pause" fill="currentColor"><rect x="7" y="5.5" width="3.6" height="13" rx="1"/><rect x="13.4" y="5.5" width="3.6" height="13" rx="1"/></g></svg><span>Escuchar</span></button><a href="https://www.nps.gov/yell/learn/photosmultimedia/sounds-wolves.htm" target="_blank" rel="noopener">Ficha</a><span>Yellowstone, dominio público</span></p><div class="prog"><i></i></div><p class="err" hidden></p></li>
+          <li><p class="rt">La manada 8-Mile, a lo lejos</p><p class="rm">Mammoth Hot Springs, febrero de 2015 · 1 min 6 s</p><p>Una manada aúlla en la distancia, de madrugada y con frío. Así suena un aullido de espaciamiento para quien está afuera: un “aquí estamos” que llega de lejos.</p><p class="rl"><button type="button" class="play" data-src="https://acousticatlas.org/acoustic-atlas/objects/aa0002494.mp3"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ic-play" d="M8 5.5 L19 12 L8 18.5 Z" fill="currentColor"/><g class="ic-pause" fill="currentColor"><rect x="7" y="5.5" width="3.6" height="13" rx="1"/><rect x="13.4" y="5.5" width="3.6" height="13" rx="1"/></g></svg><span>Escuchar</span></button><a href="https://acousticatlas.org/acoustic-atlas/item.php?id=2494" target="_blank" rel="noopener">Ficha</a><span>Acoustic Atlas, CC BY-NC 4.0</span></p><div class="prog"><i></i></div><p class="err" hidden></p></li>
+          <li><p class="rt">La manada 8-Mile, en coro</p><p class="rm">Upper Terrace Drive, febrero de 2015 · 2 min 36 s</p><p>Un aullido grupal completo. Intenta contar las voces: es más difícil de lo que parece, y esa dificultad es el efecto Beau Geste.</p><p class="rl"><button type="button" class="play" data-src="https://acousticatlas.org/acoustic-atlas/objects/aa0002241.mp3"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ic-play" d="M8 5.5 L19 12 L8 18.5 Z" fill="currentColor"/><g class="ic-pause" fill="currentColor"><rect x="7" y="5.5" width="3.6" height="13" rx="1"/><rect x="13.4" y="5.5" width="3.6" height="13" rx="1"/></g></svg><span>Escuchar</span></button><a href="https://acousticatlas.org/item/2241" target="_blank" rel="noopener">Ficha</a><span>Acoustic Atlas, CC BY-NC 4.0</span></p><div class="prog"><i></i></div><p class="err" hidden></p></li>
+          <li><p class="rt">Lobos de invierno</p><p class="rm">Yellowstone, febrero de 2014 · 2 min 12 s</p><p>Aullidos en plena temporada de apareamiento, cuando más aúllan. Incluye la narración, en inglés, del técnico biólogo Rick McIntyre.</p><p class="rl"><button type="button" class="play" data-src="https://acousticatlas.org/acoustic-atlas/objects/aa0002238.mp3"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ic-play" d="M8 5.5 L19 12 L8 18.5 Z" fill="currentColor"/><g class="ic-pause" fill="currentColor"><rect x="7" y="5.5" width="3.6" height="13" rx="1"/><rect x="13.4" y="5.5" width="3.6" height="13" rx="1"/></g></svg><span>Escuchar</span></button><a href="https://acousticatlas.org/item.php?id=2238" target="_blank" rel="noopener">Ficha</a><span>Acoustic Atlas, CC BY-NC 4.0</span></p><div class="prog"><i></i></div><p class="err" hidden></p></li>
         </ul>
       </div>
     </div>
@@ -354,15 +338,15 @@ input[type=file]::file-selector-button{min-height:40px;margin-right:12px;padding
       <p class="big">No voy a decirte que seas un lobo. Eso sería otro “debería”.</p>
       <p>Solo esto: si mientras leías algo se movió, si viste un collar que no habías visto, no lo apagues explicándotelo. Ese movimiento es tuyo. No vino de afuera.</p>
       <p>Los lobos no aúllan por miedo. Aúllan por quienes les importan, y para saber dónde están los otros.</p>
-      <p><button class="howl" id="howl" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10 8 L16 12 L10 16 Z" fill="currentColor"/></svg><span>Escuchar</span></button></p>
-      <div class="spec small-spec"><canvas id="spec2"></canvas></div>
+      <p><button class="howl play" id="howl" type="button" data-src="https://acousticatlas.org/acoustic-atlas/objects/aa0002494.mp3"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ic-play" d="M8 5.5 L19 12 L8 18.5 Z" fill="currentColor"/><g class="ic-pause" fill="currentColor"><rect x="7" y="5.5" width="3.6" height="13" rx="1"/><rect x="13.4" y="5.5" width="3.6" height="13" rx="1"/></g></svg><span>Escuchar</span></button></p>
+      <div class="prog solo"><i></i></div>
+      <p class="err" hidden></p>
       <p class="echo" id="echo"></p>
-      <p class="small">Esto fue una síntesis. Un lobo real, grabado en Yellowstone: <a href="https://www.nps.gov/nps-audiovideo/legacy/mp3/imr/avElement/yell-YELLWolfvCar20160111T22ms2.mp3" target="_blank" rel="noopener">escuchar</a>.</p>
       <div class="refs">
         <p>Si algo de esto te removió más de lo esperado, tráelo a la consulta. Para eso está.</p>
         <p><a href="../">Volver a la bitácora</a></p>
         <p>Lecturas: Giorgio Tamburini, <em>La última batalla de los Lobos</em> (2018). Karen Horney, <em>La neurosis y el desarrollo humano</em> (1950). C. G. Jung y K. Kerényi, <em>Introducción a la esencia de la mitología</em> (1941). Martin Heidegger, <em>Ser y tiempo</em> (1927). Brian Hare y Vanessa Woods, <em>La supervivencia de los más amigables</em> (2020). Sobre lobos: Harrington y Mech, <em>Behaviour</em> (1979); Mech, <em>Science</em> (1977); Harrington, <em>Bioacoustics</em> (1989); Mazzini y otros, <em>Current Biology</em> (2013); Kershenbaum y otros, <em>Behavioural Processes</em> (2016).</p>
-        <p>Los sonidos que se reproducen en esta página son síntesis basadas en estudios acústicos. Las grabaciones de campo enlazadas pertenecen a la <a href="https://www.nps.gov/yell/learn/photosmultimedia/soundlibrary.htm" target="_blank" rel="noopener">biblioteca de sonidos de Yellowstone</a> (dominio público) y al <a href="https://acousticatlas.org" target="_blank" rel="noopener">Acoustic Atlas</a> de la Montana State University Library (grabaciones de Jennifer Jerrett, CC BY-NC 4.0).</p>
+        <p>Los aullidos de esta página son grabaciones de campo. Pertenecen a la <a href="https://www.nps.gov/yell/learn/photosmultimedia/soundlibrary.htm" target="_blank" rel="noopener">biblioteca de sonidos de Yellowstone</a> (dominio público) y al <a href="https://acousticatlas.org" target="_blank" rel="noopener">Acoustic Atlas</a> de la Montana State University Library (grabaciones de Jennifer Jerrett, CC BY-NC 4.0).</p>
       </div>
     </div>
     <aside class="note"></aside>
@@ -442,161 +426,45 @@ input[type=file]::file-selector-button{min-height:40px;margin-right:12px;padding
   form.addEventListener("submit", e => e.preventDefault());
   render();
 
-  const AU = {ctx: null, out: null, an: null, wet: null};
-  const ensure = async () => {
-    if (!AU.ctx) {
-      const C = window.AudioContext || window.webkitAudioContext;
-      const c = new C();
-      const an = c.createAnalyser(); an.fftSize = 4096; an.smoothingTimeConstant = .15;
-      const comp = c.createDynamicsCompressor(); comp.threshold.value = -16; comp.ratio.value = 3;
-      const out = c.createGain(); out.gain.value = .55;
-      const len = Math.floor(c.sampleRate * 2.8), ir = c.createBuffer(2, len, c.sampleRate);
-      for (let ch = 0; ch < 2; ch++) { const d = ir.getChannelData(ch); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3.2); }
-      const conv = c.createConvolver(); conv.buffer = ir;
-      const wet = c.createGain(); wet.gain.value = .32;
-      out.connect(comp); out.connect(conv); conv.connect(wet); wet.connect(comp);
-      comp.connect(an); an.connect(c.destination);
-      Object.assign(AU, {ctx: c, out, an, wet, conv});
+  /* field recordings, played inside the page */
+  const au = new Audio();
+  au.preload = "none";
+  let cur = null;
+  const box = b => b.closest("li") || b.closest("div");
+  const progOf = b => b.id === "howl" ? document.querySelector(".prog.solo i") : box(b).querySelector(".prog i");
+  const errOf = b => b.id === "howl" ? document.querySelector(".end .err") : box(b).querySelector(".err");
+  const label = (b, on) => { b.classList.toggle("on", on); b.querySelector("span").textContent = on ? "Pausar" : "Escuchar"; };
+  const fmt = s => isFinite(s) ? Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0") : "";
+  document.querySelectorAll(".play").forEach(b => b.addEventListener("click", () => {
+    if (cur === b) {
+      if (au.paused) au.play().catch(() => {}); else au.pause();
+      return;
     }
-    await AU.ctx.resume();
-    return AU.ctx;
-  };
-
-  const noiseBuf = c => {
-    const b = c.createBuffer(1, c.sampleRate * 2, c.sampleRate), d = b.getChannelData(0);
-    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
-    return b;
-  };
-
-  /* one howl: additive synthesis of F0 + harmonics on a shared pitch contour */
-  const howl = (c, t0, o) => {
-    const {dur, f0, cont, gain = .3, pan = 0, far = false, vib = .012} = o;
-    const env = c.createGain();
-    const atk = Math.min(.35, dur * .12), rel = Math.min(.9, dur * .22);
-    env.gain.setValueAtTime(0, t0);
-    env.gain.linearRampToValueAtTime(gain, t0 + atk);
-    env.gain.linearRampToValueAtTime(gain * .82, t0 + dur - rel);
-    env.gain.linearRampToValueAtTime(0, t0 + dur);
-    const tone = c.createBiquadFilter(); tone.type = "lowpass"; tone.frequency.value = far ? 1300 : 3600;
-    env.connect(tone);
-    let node = tone;
-    if (c.createStereoPanner) { const p = c.createStereoPanner(); p.pan.value = pan; tone.connect(p); node = p; }
-    node.connect(AU.out);
-    const lfo = c.createOscillator(); lfo.frequency.value = 4.6 + Math.random();
-    const harm = far ? [[1, 1], [2, .2], [3, .05]] : [[1, 1], [2, .34], [3, .13], [4, .05]];
-    harm.forEach(([h, amp]) => {
-      const osc = c.createOscillator(); osc.type = "sine";
-      cont.forEach(([x, r, jump], i) => {
-        const tt = t0 + x * dur, f = f0 * r * h;
-        if (i === 0 || jump) osc.frequency.setValueAtTime(f, tt); else osc.frequency.linearRampToValueAtTime(f, tt);
-      });
-      const lg = c.createGain(); lg.gain.value = f0 * h * vib; lfo.connect(lg); lg.connect(osc.frequency);
-      const g = c.createGain(); g.gain.value = amp * .5;
-      osc.connect(g); g.connect(env);
-      osc.start(t0); osc.stop(t0 + dur + .05);
+    if (cur) { au.pause(); label(cur, false); progOf(cur).style.width = "0"; }
+    cur = b;
+    au.src = b.dataset.src;
+    errOf(b).hidden = true;
+    au.play().then(() => {
+      if (b.id === "howl") document.getElementById("echo").textContent = "Viene de lejos: la manada 8-Mile, Yellowstone, una madrugada de febrero.";
+    }).catch(() => {
+      label(b, false);
+      const e = errOf(b);
+      e.hidden = false;
+      e.textContent = "";
+      e.append("No se pudo reproducir aquí. ");
+      const a = document.createElement("a");
+      a.href = b.dataset.src; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Ábrelo en otra pestaña";
+      e.append(a);
     });
-    const n = c.createBufferSource(); n.buffer = noiseBuf(c);
-    const bp = c.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = f0 * 2.2; bp.Q.value = 1.4;
-    const ng = c.createGain(); ng.gain.value = far ? .015 : .035;
-    n.connect(bp); bp.connect(ng); ng.connect(env);
-    n.start(t0); n.stop(t0 + dur);
-    lfo.start(t0); lfo.stop(t0 + dur + .05);
-    return t0 + dur;
-  };
-
-  const SCORES = {
-    plano: {cap: "Lobo gris de bosque: aullido grave y casi plano, el más común en su repertorio.", v: [
-      {at: 0, dur: 5.6, f0: 360, cont: [[0, .82], [.1, 1], [.5, 1.02], [.85, .98], [1, .8]]}]},
-    modulado: {cap: "Aullido modulado: la fundamental sube y baja varias veces. Mira cómo los armónicos la siguen en paralelo.", v: [
-      {at: 0, dur: 4.6, f0: 500, vib: .018, cont: [[0, .68], [.14, 1.16], [.28, 1], [.44, 1.26], [.6, 1.04], [.78, 1.2], [1, .74]]}]},
-    coro: {cap: "Solo hay dos voces sintetizadas. Si te pareció que eran más, eso es el efecto Beau Geste.", v: [
-      {at: 0, dur: 6.2, f0: 390, pan: -.35, cont: [[0, .8], [.1, 1], [.7, 1.03], [1, .82]]},
-      {at: .9, dur: 2.2, f0: 610, pan: .4, vib: .02, cont: [[0, .8], [.25, 1.12], [.5, 1, 1], [.75, 1.2], [1, .86]]},
-      {at: 3.4, dur: 2.6, f0: 560, pan: .45, vib: .022, cont: [[0, .9], [.3, 1.25], [.55, 1.08, 1], [.8, 1.18], [1, .8]]}]}
-  };
-
-  /* live spectrogram from the analyser */
-  const SP = {cv: null, raf: 0, until: 0, maxHz: 3000};
-  const sizeCanvas = cv => {
-    const r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
-    const w = Math.max(1, Math.round(r.width * dpr)), h = Math.max(1, Math.round(r.height * dpr));
-    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; const x = cv.getContext("2d"); x.fillStyle = "#060b0e"; x.fillRect(0, 0, w, h); }
-  };
-  const runSpec = (cv, secs) => {
-    SP.cv = cv; sizeCanvas(cv);
-    SP.until = Math.max(SP.until, performance.now() + secs * 1000);
-    if (SP.raf) return;
-    const data = new Uint8Array(AU.an.frequencyBinCount);
-    const binHz = AU.ctx.sampleRate / AU.an.fftSize;
-    const tick = () => {
-      const c2 = SP.cv, x = c2.getContext("2d"), W = c2.width, H = c2.height, step = Math.max(2, Math.round(W / 420));
-      x.drawImage(c2, -step, 0);
-      x.fillStyle = "#060b0e"; x.fillRect(W - step, 0, step, H);
-      AU.an.getByteFrequencyData(data);
-      for (let y = 0; y < H; y++) {
-        const hz = (1 - y / H) * SP.maxHz, v = data[Math.min(data.length - 1, Math.round(hz / binHz))] / 255;
-        if (v > .32) {
-          const k = (v - .32) / .68;
-          x.fillStyle = `rgba(${Math.round(150 + 90 * k)},${Math.round(160 + 70 * k)},${Math.round(150 + 60 * k)},${(k * .95 + .05).toFixed(3)})`;
-          x.fillRect(W - step, y, step, 1);
-        }
-      }
-      SP.raf = performance.now() < SP.until ? requestAnimationFrame(tick) : 0;
-    };
-    SP.raf = requestAnimationFrame(tick);
-  };
-  const ro = new ResizeObserver(() => { ["spec1", "spec2"].forEach(id => sizeCanvas(document.getElementById(id))); });
-  ro.observe(document.getElementById("spec1"));
-  ro.observe(document.getElementById("spec2"));
-
-  const scap = document.getElementById("scap");
-  let busyUntil = 0;
-  document.querySelectorAll(".sb").forEach(b => b.addEventListener("click", async () => {
-    let c;
-    try { c = await ensure(); } catch (err) { scap.textContent = "Este navegador no permite reproducir el sonido."; return; }
-    if (c.currentTime < busyUntil) return;
-    document.querySelectorAll(".sb").forEach(x => x.classList.toggle("on", x === b));
-    const sc = SCORES[b.dataset.h], t0 = c.currentTime + .08;
-    let end = t0;
-    sc.v.forEach(v => { end = Math.max(end, howl(c, t0 + v.at, v)); });
-    busyUntil = end;
-    scap.textContent = sc.cap;
-    runSpec(document.getElementById("spec1"), end - t0 + 2);
   }));
-
-  document.getElementById("archivo").addEventListener("change", async ev => {
-    const f = ev.target.files && ev.target.files[0];
-    if (!f) return;
-    let c;
-    try { c = await ensure(); } catch (err) { scap.textContent = "Este navegador no permite reproducir el sonido."; return; }
-    try {
-      const buf = await c.decodeAudioData(await f.arrayBuffer());
-      const src = c.createBufferSource(); src.buffer = buf;
-      const g = c.createGain(); g.gain.value = .9;
-      src.connect(g); g.connect(AU.an);
-      src.start();
-      busyUntil = c.currentTime + buf.duration;
-      document.querySelectorAll(".sb").forEach(x => x.classList.remove("on"));
-      scap.textContent = "Tu grabación: " + f.name;
-      runSpec(document.getElementById("spec1"), Math.min(buf.duration, 120) + 1);
-    } catch (err) { scap.textContent = "No pude leer ese archivo de audio."; }
+  au.addEventListener("play", () => cur && label(cur, true));
+  au.addEventListener("pause", () => cur && label(cur, false));
+  au.addEventListener("timeupdate", () => {
+    if (!cur || !au.duration) return;
+    progOf(cur).style.width = (au.currentTime / au.duration * 100).toFixed(2) + "%";
+    cur.querySelector("span").textContent = au.paused ? "Escuchar" : "Pausar · " + fmt(au.duration - au.currentTime);
   });
-
-  const btn = document.getElementById("howl");
-  const echo = document.getElementById("echo");
-  btn.addEventListener("click", async () => {
-    let c;
-    try { c = await ensure(); } catch (err) { echo.textContent = "Este navegador no permite reproducir el sonido."; return; }
-    if (c.currentTime < busyUntil) return;
-    btn.disabled = true; echo.textContent = "";
-    const t0 = c.currentTime + .08;
-    howl(c, t0, {dur: 5, f0: 380, gain: .34, pan: -.25, cont: [[0, .8], [.12, 1.04], [.6, 1], [.85, 1.06], [1, .8]]});
-    const end = howl(c, t0 + 4.4, {dur: 4, f0: 440, gain: .12, pan: .65, far: true, cont: [[0, .78], [.15, 1.1], [.5, 1.02], [.8, 1.12], [1, .76]]});
-    busyUntil = end;
-    runSpec(document.getElementById("spec2"), end - t0 + 2.5);
-    setTimeout(() => { echo.textContent = "El segundo viene de lejos."; }, 4900);
-    setTimeout(() => { btn.disabled = false; }, (end - t0 + .5) * 1000);
-  });
+  au.addEventListener("ended", () => { if (cur) { label(cur, false); progOf(cur).style.width = "0"; cur = null; } });
 }
 </script>
 </body>
