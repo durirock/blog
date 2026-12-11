@@ -62,6 +62,8 @@ h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-hei
 .card h3{font-size:30px}
 .card .hook{font-size:20px}
 .secth{font-size:clamp(30px,3.4vw,40px);margin-bottom:.6em}
+.sdeck{max-width:40em;color:#cfd3cc;margin:-.2em 0 22px}
+#chilenos{border-top:1px solid var(--line)}
 .who{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);border-top:1px solid var(--line);padding-top:clamp(28px,4vw,48px)}
 .who h2{font-size:clamp(30px,3.4vw,40px)}
 .who p{margin:0 0 1em;color:#d5d8d0}
@@ -83,6 +85,7 @@ h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-hei
     </div>
     <nav class="nav" aria-label="Sitio">
       <a href="https://durirock.github.io/musicosmosonline/public/chamalnquimyst.html">Universo Chamalnquimyst</a>
+      <a href="#chilenos">Aportes chilenos</a>
       <a href="#quien">Quién escribe</a>
     </nav>
   </div>
@@ -98,6 +101,14 @@ h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-hei
       <h2 class="secth">Todas las entradas</h2>
       <div class="chips" id="chips" role="group" aria-label="Filtrar por tema"></div>
       <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="band" id="chilenos" hidden>
+    <div class="in">
+      <h2 class="secth">Aportes de nuestros chilenos al mundo mundial</h2>
+      <p class="sdeck">Ideas nacidas en Chile que hoy se estudian en todo el planeta, contadas en palabras simples y leídas desde la consulta.</p>
+      <div class="grid" id="gridcl"></div>
     </div>
   </section>
 
@@ -163,6 +174,28 @@ h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-hei
       date: "2026-12-04",
       mins: 5,
       tags: ["Saga", "Capitán Black"]
+    },
+    {
+      slug: "el-arbol-del-conocimiento",
+      url: "el-arbol-del-conocimiento/",
+      title: "El árbol del conocimiento",
+      hook: "¿Y si tu cerebro fuera un submarino?",
+      deck: "Humberto Maturana y Francisco Varela explicaron qué es estar vivo y qué es conocer. Sus ideas, contadas para alguien de 12 años, y por qué importan en terapia.",
+      date: "2026-12-11",
+      mins: 9,
+      tags: ["Aportes chilenos", "Biología del conocer"],
+      seccion: "chilenos"
+    },
+    {
+      slug: "el-sueno-inconcluso",
+      url: "el-sueno-inconcluso/",
+      title: "El sueño inconcluso",
+      hook: "Lo que soñaron y el mundo todavía no actualiza.",
+      deck: "Maturana y Varela para sapientes: autopoiesis, el observador, el emocionar, la neurofenomenología y seis sueños que siguen abiertos.",
+      date: "2026-12-11",
+      mins: 22,
+      tags: ["Aportes chilenos", "Para sapientes"],
+      seccion: "chilenos"
     }
   ];
 
@@ -226,7 +259,20 @@ h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-hei
       <ol class="toc">${pinned.sections.map(([id, t, d]) => `<li><a data-slug="${esc(pinned.slug)}" href="${esc(pinned.url)}#${esc(id)}"><b>${esc(t)}</b><span>${esc(d)}</span></a></li>`).join("")}</ol>
     </div>` : ""}`;
 
-  const rest = POSTS.filter(p => p !== pinned);
+  const card = p => `
+        <a class="card" data-slug="${esc(p.slug)}" href="${esc(p.url)}">
+          <div class="cs">${seededSky(seedOf(p.slug), 400, 150)}</div>
+          <div class="cb"><h3>${esc(p.title)}</h3><p class="hook">${esc(p.hook)}</p>${meta(p)}</div>
+        </a>`;
+
+  /* sección "Aportes de nuestros chilenos al mundo mundial": entradas con seccion: "chilenos" */
+  const chilenos = POSTS.filter(p => p.seccion === "chilenos" && p !== pinned);
+  if (chilenos.length) {
+    document.getElementById("chilenos").hidden = false;
+    document.getElementById("gridcl").innerHTML = chilenos.map(card).join("");
+  }
+
+  const rest = POSTS.filter(p => p !== pinned && !p.seccion);
   if (rest.length) {
     document.getElementById("todas").hidden = false;
     const tags = ["Todas", ...new Set(rest.flatMap(p => p.tags))];
@@ -234,11 +280,7 @@ h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-hei
     const chips = document.getElementById("chips"), grid = document.getElementById("grid");
     const draw = () => {
       chips.innerHTML = rest.length > 2 ? tags.map(t => `<button type="button" class="chip" aria-pressed="${t === active}" data-t="${esc(t)}">${esc(t)}</button>`).join("") : "";
-      grid.innerHTML = rest.filter(p => active === "Todas" || p.tags.includes(active)).map(p => `
-        <a class="card" data-slug="${esc(p.slug)}" href="${esc(p.url)}">
-          <div class="cs">${seededSky(seedOf(p.slug), 400, 150)}</div>
-          <div class="cb"><h3>${esc(p.title)}</h3><p class="hook">${esc(p.hook)}</p>${meta(p)}</div>
-        </a>`).join("");
+      grid.innerHTML = rest.filter(p => active === "Todas" || p.tags.includes(active)).map(card).join("");
     };
     chips.addEventListener("click", e => { const b = e.target.closest(".chip"); if (b) { active = b.dataset.t; draw(); } });
     draw();
