@@ -120,7 +120,8 @@ footer nav a{min-height:44px;display:inline-flex;align-items:center}
     <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#dcdfd5" stroke-width="1.3" stroke-linecap="round"><path d="M12 12 C9 9 8 5 6 3"/><path d="M12 12 C15 10 18 9 21 5"/><path d="M12 12 C13 15 12 18 14 22"/><path d="M12 12 C9 13 6 14 3 17"/></g><circle cx="12" cy="12" r="2.4" fill="#e2673a"/></svg>
     Bitácora
   </a>
-  <div class="cuenta" id="cuenta"></div>
+  <div style="display:flex;align-items:center;gap:10px"><a class="bt" href="llama/" title="Todos los textos y versiones en profundidad">◐ La llama</a>
+  <div class="cuenta" id="cuenta"></div></div>
 </header>
 
 <main>
@@ -167,10 +168,12 @@ footer nav a{min-height:44px;display:inline-flex;align-items:center}
   </section>
 </main>
 
+<section class="in"><div id="suscribir"></div></section>
 <footer>
   <div class="in fila">
     <nav aria-label="Ecosistema">
       <a href="https://durirock.github.io/musicosmosonline/public/chamalnquimyst.html">Universo Chamalnquimyst</a>
+      <a href="llama/">La llama eterna · versiones</a>
       <a href="crear/">Escribir una entrada</a>
     </nav>
     <span class="sync" id="sync">Tus lecturas viven en este navegador.</span>
@@ -178,6 +181,7 @@ footer nav a{min-height:44px;display:inline-flex;align-items:center}
 </footer>
 
 <script src="assets/bitacora.js"></script>
+<script src="assets/suscribir.js" data-origen="bitacora" defer></script>
 <script>
 {
   const B = window.Bitacora;
