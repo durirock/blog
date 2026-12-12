@@ -63,6 +63,17 @@
       "seccion": "wild-medicine",
       "serie": "aportes-chilenos",
       "cruces": ["pulmon-verde", "chamalnquimyst-labs"]
+    },
+    {
+      "slug": "una-noche-muy-oscura",
+      "title": "Una noche muy oscura, un búho salió volando",
+      "hook": "¿Dónde descansas de verdad?",
+      "deck": "El primer cuento que escribí empezaba con un búho. Treinta años después lo encontré durmiendo dentro de un árbol, y ahora respira en Chamalnquimyst Labs: en 2D, en 3D y en primera persona.",
+      "date": "2026-12-12",
+      "mins": 4,
+      "tags": ["Saga", "Búho", "Respiración"],
+      "seccion": "chamalnquimyst-labs",
+      "cruces": ["wild-medicine"]
     }
   ]
 }
