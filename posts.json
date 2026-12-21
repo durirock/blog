@@ -40,6 +40,63 @@
   ],
   "posts": [
     {
+      "slug": "lobos-psicologia-conjetural",
+      "title": "Psicología Conjetural · El planeta de los Lobos",
+      "hook": "¿Qué pasa cuando los lobos vuelven a ser humanos alrededor del fuego?",
+      "deck": "Un planeta de bosque para Giorgio Tamburini, hecho desde La última batalla de los Lobos. Se entra como lobo sigma, la jauría aparece de pronto y cada noche hay una junta de blues. Cuatro versiones en una noche.",
+      "date": "2026-12-20",
+      "mins": 6,
+      "tags": [
+        "Chamalnquimyst Labs",
+        "La Clara",
+        "Universos",
+        "Psicología Conjetural"
+      ],
+      "seccion": "chamalnquimyst-labs",
+      "version": {
+        "universo": "lobos",
+        "v": "4"
+      },
+      "img": "posts/lobos-psicologia-conjetural/img/portada.jpg"
+    },
+    {
+      "slug": "labs-hang",
+      "title": "Chamalnquimyst Labs · La piedra que canta en acero",
+      "hook": "¿Qué escalas caben dentro de un instrumento?",
+      "deck": "La piedra que hace patitos en la portada del laboratorio deja el koto y suena con un Hang real en Re menor. Siete escalas de handpan, todas dentro de sus nueve notas, cambian con la luz.",
+      "date": "2026-12-19",
+      "mins": 4,
+      "tags": [
+        "Chamalnquimyst Labs",
+        "Música de las Esferas",
+        "Universos"
+      ],
+      "seccion": "chamalnquimyst-labs",
+      "version": {
+        "universo": "botica",
+        "v": "hang"
+      }
+    },
+    {
+      "slug": "arduinator-sinfonia",
+      "title": "Arduinator · La sinfonía de la naturaleza",
+      "hook": "¿Y si un invernadero pudiera tocar una sinfonía?",
+      "deck": "El Arduinator entra al universo como planeta: una nebulosa que suena como orquesta en afinación justa, movida por los sensores del invernadero. Hoy en simulación; su satélite lleva a la web completa.",
+      "date": "2026-12-17",
+      "mins": 5,
+      "tags": [
+        "Arduinator",
+        "Música de las Esferas",
+        "Universos"
+      ],
+      "seccion": "chamalnquimyst-labs",
+      "anclada": true,
+      "version": {
+        "universo": "arduinator",
+        "v": "sinfonía"
+      }
+    },
+    {
       "slug": "lo-que-el-perro-olvido",
       "title": "Lo que el perro olvidó",
       "hook": "¿Y si eso que llamas deber no fuera tuyo?",

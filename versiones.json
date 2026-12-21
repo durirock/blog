@@ -32,6 +32,94 @@
       "fecha": "2026-12-12",
       "archivo": "chamalnquimyst.html",
       "post": "primer-plano"
+    },
+    {
+      "universo": "arduinator",
+      "v": "Holobionte OS",
+      "nombre": "Arduinator · Holobionte OS",
+      "fecha": "2026-02",
+      "archivo": "arduinator4.html",
+      "post": null
+    },
+    {
+      "universo": "arduinator",
+      "v": "sinfonía",
+      "nombre": "Arduinator · la sinfonía de la naturaleza",
+      "fecha": "2026-12-17",
+      "archivo": "arduinator.html",
+      "post": "arduinator-sinfonia"
+    },
+    {
+      "universo": "botica",
+      "v": "koto",
+      "nombre": "Chamalnquimyst Labs · la piedra con koto",
+      "fecha": "2026-12-03",
+      "archivo": "labs/koto/index.html",
+      "post": null
+    },
+    {
+      "universo": "botica",
+      "v": "hang",
+      "nombre": "Chamalnquimyst Labs · la piedra que canta en acero",
+      "fecha": "2026-12-19",
+      "archivo": "labs/hang-1/index.html",
+      "post": "labs-hang"
+    },
+    {
+      "universo": "botica",
+      "v": "voces",
+      "nombre": "Chamalnquimyst Labs · la piedra elige su voz",
+      "fecha": "2026-12-19",
+      "archivo": "labs/index.html",
+      "post": "labs-hang"
+    },
+    {
+      "universo": "bitacora",
+      "v": "1",
+      "nombre": "Bitácora · un micelio de textos (red en 2D, cinco hebras)",
+      "fecha": "2026-11-01",
+      "archivo": "blog/v1/index.html",
+      "post": null
+    },
+    {
+      "universo": "bitacora",
+      "v": "2",
+      "nombre": "La Bitácora del Capitán · micelio vivo en Three.js, siete hebras, el barco y la Comunidad",
+      "fecha": "2026-12-20",
+      "archivo": "blog/index.html",
+      "post": null
+    },
+    {
+      "universo": "lobos",
+      "v": "1",
+      "fecha": "2026-12-19",
+      "archivo": "lobos/v1/index.html",
+      "post": "lobos-psicologia-conjetural",
+      "nombre": "Lobos · el planeta, la luna y las juntas"
+    },
+    {
+      "universo": "lobos",
+      "v": "2",
+      "fecha": "2026-12-19",
+      "archivo": "lobos/v2/index.html",
+      "post": "lobos-psicologia-conjetural",
+      "nombre": "Lobos · el cuerpo del lobo y la cabaña por dentro"
+    },
+    {
+      "universo": "lobos",
+      "v": "3",
+      "fecha": "2026-12-20",
+      "archivo": "lobos/v3/index.html",
+      "post": "lobos-psicologia-conjetural",
+      "nombre": "Lobos · la banda de verdad y Jack"
+    },
+    {
+      "universo": "lobos",
+      "v": "4",
+      "fecha": "2026-12-20",
+      "archivo": "lobos/index.html",
+      "post": "lobos-psicologia-conjetural",
+      "nombre": "Lobos · los lobos de carne y pelo y la cabaña de Jack"
     }
   ]
 }
